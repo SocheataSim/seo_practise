@@ -1,6 +1,3 @@
-
-
-
 'use client'
 
 import useSWR from 'swr'
@@ -11,10 +8,10 @@ type PostType ={
 }
 
 // use with SWR
-const fetcher = (...args:PostType[]) => fetch(...args).then(res => res.json())
+const fetcher = (url: string) => fetch(url).then(res => res.json())
 
 type PostIdType = {
-  postId: number;
+  postId: number | string;
 }
 
 export default function PostCardByIdComponent({postId}:PostIdType) {

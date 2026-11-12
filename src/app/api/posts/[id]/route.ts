@@ -4,7 +4,7 @@ export async function GET(
   {
     params,
   }: {
-    params: Promise<{ id: number }>;
+    params: Promise<{ id: number | string }>;
   },
 ) {
   const { id } = await params;

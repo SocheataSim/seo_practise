@@ -1,5 +1,5 @@
 
-export const instant = false;
+// export const instant = false;
 
 import PostCardComponent from "@/components/posts/swr/PostCardComponent";
 import { Suspense } from "react";

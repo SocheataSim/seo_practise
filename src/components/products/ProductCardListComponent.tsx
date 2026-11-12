@@ -1,8 +1,8 @@
 "use client"
 
 import { use } from "react"
-import { ProductResponse } from "./ProductCardComponent"
-import ProductCardComponent from "./ProductCardComponent";
+import { ProductCardComponent, ProductResponse } from "./ProductCardComponent";
+import Link from "next/link";
 
 export default function ProductCardListComponent({
   products
@@ -14,19 +14,16 @@ export default function ProductCardListComponent({
   console.log("===> productlists: ", productLists)
 
   return (
-    <div>
+    <section className="container mx-auto grid grid-cols-1 p-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
       {
-        productLists.map(({ images, title, description, category, price,id }) => (
+        productLists.map((products) => (
           // productcardcomponent 
-            <ProductCardComponent
-              key={id}
-              images={images}
-              title={title}
-              description={description}
-              category={category}
-              price={price} />
+            <Link key={products.id} href={`/products/${products.id}?category=${products.category}`}>
+            <ProductCardComponent 
+            PRODUCT_CARD={products}/>
+            </Link>
         ))
       }
-    </div>
+    </section>
   )
 }

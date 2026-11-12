@@ -9,7 +9,7 @@ type PostType ={
 }
 
 // use with SWR
-const fetcher = (...args:PostType[]) => fetch(...args).then(res => res.json())
+const fetcher = (url: string) => fetch(url).then(res => res.json())
 
 export default function PostCardComponent() {
   // in useSWR hook has 3 stage:data (success), error, isLoading (suspense)

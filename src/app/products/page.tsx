@@ -1,4 +1,4 @@
-import PostCardComponent from "@/components/posts/swr/PostCardComponent";
+
 import ProductCardListComponent from "@/components/products/ProductCardListComponent";
 
 import { Suspense } from "react";
@@ -15,7 +15,6 @@ export default function ProductPage() {
   const products = getProducts();
   return (
 
-   
     <div className='flex gap-8'>
       {/* <AlphabetDisplayComponent/> */}
       <Suspense fallback={<h1>Loading...</h1>}>
