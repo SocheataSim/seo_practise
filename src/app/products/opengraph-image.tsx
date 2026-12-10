@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 export const alt = "Browse all products at My Shop";
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const contentType = "image/jpg";
 
 const CATEGORIES = ["Beauty", "Fragrances", "Furniture", "Groceries"];
 
