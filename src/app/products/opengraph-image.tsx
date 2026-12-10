@@ -4,13 +4,22 @@ import { join } from "node:path";
 
 export const alt = "Browse all products at My Shop";
 export const size = { width: 1200, height: 630 };
-export const contentType = "image/jpeg";
+export const contentType = "image/png";
+
+
+const BANNER_FILE = "og-banner.jpg";
+const BANNER_TYPE = "image/jpeg";
 
 const CATEGORIES = ["Beauty", "Fragrances", "Furniture", "Groceries"];
 
 export default async function Image() {
-  const file = await readFile(join(process.cwd(), "public/og-banner.jpg"));
-  const bannerSrc = `data:image/jpeg;base64,${file.toString("base64")}`;
+  let bannerSrc: string | null = null;
+  try {
+    const file = await readFile(join(process.cwd(), "public", BANNER_FILE));
+    bannerSrc = `data:${BANNER_TYPE};base64,${file.toString("base64")}`;
+  } catch {
+    bannerSrc = null;
+  }
 
   return new ImageResponse(
     (
@@ -27,12 +36,15 @@ export default async function Image() {
           padding: 60,
         }}
       >
-        <img
-          src={bannerSrc}
-          width={1200}
-          height={630}
-          style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }}
-        />
+        {bannerSrc && (
+          <img
+            src={bannerSrc}
+            width={1200}
+            height={630}
+            style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }}
+          />
+        )}
+
         <div
           style={{
             position: "absolute",
