@@ -10,7 +10,7 @@ const CATEGORIES = ["Beauty", "Fragrances", "Furniture", "Groceries"];
 
 export default async function Image() {
   const file = await readFile(join(process.cwd(), "public/og-banner.jpg"));
-  const bannerSrc = `data:image/png;base64,${file.toString("base64")}`;
+  const bannerSrc = `data:image/jpg;base64,${file.toString("base64")}`;
 
   return new ImageResponse(
     (
