@@ -2,7 +2,12 @@
 import ProductCardListComponent from "@/components/products/ProductCardListComponent";
 
 import { Suspense } from "react";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Products",
+  description: "Browse all products in our shop.",
+};
 // response Promise 
 const getProducts = () =>
   fetch('https://dummyjson.com/products')

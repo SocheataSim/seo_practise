@@ -1,14 +1,24 @@
-
 interface Post {
   id: string
   sign: string
 }
 
-export const revalidate = 20 
-// rebuild web page in every 1s
+// Render on each request instead of at build time,
+// so the build doesn't need the API to be running
+export const dynamic = "force-dynamic"
+
 export default async function Page() {
-  const data = await fetch('http://localhost:8001/events')
-  const posts: Post[] = await data.json()
+  let posts: Post[] = []
+
+  try {
+    const data = await fetch('http://localhost:3000/events', { cache: "no-store" })
+    if (data.ok) {
+      posts = await data.json()
+    }
+  } catch {
+    // API not reachable: show an empty list instead of crashing
+  }
+
   return (
     <main>
       <h1>Blog Posts</h1>

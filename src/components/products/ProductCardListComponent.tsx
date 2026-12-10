@@ -18,9 +18,9 @@ export default function ProductCardListComponent({
       {
         productLists.map((products) => (
           // productcardcomponent 
-            <Link key={products.id} href={`/products/${products.id}?category=${products.category}`}>
-            <ProductCardComponent 
-            PRODUCT_CARD={products}/>
+            <Link key={products.id} href={`/products/${products.id}`}>
+              <ProductCardComponent
+                PRODUCT_CARD={products}/>
             </Link>
         ))
       }

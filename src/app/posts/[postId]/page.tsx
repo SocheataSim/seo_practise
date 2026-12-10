@@ -7,9 +7,11 @@ export default async function PostByIdPage({
 }:{
   params: Promise<{postId: number | string}>
 }) {
-  const {postId} = await params;
+  const {postId} = await params; // caught from param
 
   return (
       <PostCardByIdComponent postId={postId}/>
   )
 }
+
+

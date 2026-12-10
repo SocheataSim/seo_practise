@@ -13,10 +13,10 @@ function useTime() {
   useEffect(() => {
     // 2. Update the current date every second using `setInterval`.
     const id = setInterval(() => {
-      setTime(new Date()); // ✅ Good: non-idempotent code no longer runs in render
+      setTime(new Date()); // Good: non-idempotent code no longer runs in render
     }, 1000);
     // 3. Return a cleanup function so we don't leak the `setInterval` timer.
-    return () => clearInterval(id);
+    return () => clearInterval(id); 
   }, []);
 
   return time;

@@ -40,8 +40,7 @@ const ProductCardComponent = ({ className, PRODUCT_CARD }: ProductCardComponentP
 
   const imageSrc = PRODUCT_CARD.images[0] && PRODUCT_CARD.images.length > 0 ? PRODUCT_CARD.images[0]: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnxZnbZvsXk53T1xlTyr0akcZc7UqplTdw3LQVYKMRzO4SsF9_uRmwgpY&s=10'
   return (
-    <a
-      href={'/product'}
+    <article
       className={cn(
         "block max-w-md transition-opacity hover:opacity-80",
         className,
@@ -88,7 +87,7 @@ const ProductCardComponent = ({ className, PRODUCT_CARD }: ProductCardComponentP
           </div>
         </CardContent>
       </Card>
-    </a>
+    </article>
   );
 };
 
